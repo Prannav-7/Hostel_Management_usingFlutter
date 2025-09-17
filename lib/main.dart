@@ -4,13 +4,9 @@ import 'screens/complaint_history_screen.dart';
 import 'screens/live_chat_screen.dart';
 import 'screens/notification_screen.dart';
 import 'screens/settings_screen.dart';
-import 'screens/login_selection_screen.dart';
 import 'services/complaint_service.dart';
-import 'services/student_service.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await StudentService.init();
+void main() {
   runApp(HostelManagementApp());
 }
 
@@ -26,7 +22,7 @@ class HostelManagementApp extends StatelessWidget {
         primaryColor: Colors.indigo[800],
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: const LoginSelectionScreen(),
+      home: const HomePage(),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -550,10 +546,7 @@ class _HomePageState extends State<HomePage> {
                     'Warden Office: 6:00 AM - 10:00 PM',
                   ),
                   _buildInfoRow(Icons.wifi, 'WiFi: SunshineHostel_Students'),
-                  _buildInfoRow(
-                    Icons.restaurant,
-                    'Mess Timing: 7 AM, 1 PM, 8 PM',
-                  ),
+                  _buildInfoRow(Icons.restaurant, 'Mess Timing: 7 AM, 1 PM, 8 PM'),
                 ],
               ),
             ),
@@ -740,8 +733,16 @@ class _HomePageState extends State<HomePage> {
                 '+1 (555) 123-4567',
               ),
               _buildContactRow(Icons.email, 'Email', 'warden@sunshine.edu'),
-              _buildContactRow(Icons.security, 'Security', '+1 (555) 123-4568'),
-              _buildContactRow(Icons.build, 'Maintenance', '+1 (555) 123-4569'),
+              _buildContactRow(
+                Icons.security,
+                'Security',
+                '+1 (555) 123-4568',
+              ),
+              _buildContactRow(
+                Icons.build,
+                'Maintenance',
+                '+1 (555) 123-4569',
+              ),
               _buildContactRow(
                 Icons.restaurant,
                 'Mess Manager',
@@ -757,11 +758,7 @@ class _HomePageState extends State<HomePage> {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.access_time,
-                      color: Colors.indigo[600],
-                      size: 20,
-                    ),
+                    Icon(Icons.access_time, color: Colors.indigo[600], size: 20),
                     const SizedBox(width: 8),
                     const Expanded(
                       child: Text(
